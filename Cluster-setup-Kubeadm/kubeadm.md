@@ -228,7 +228,7 @@ For example, pushing and pulling images through container registries.
 
 ``` bash
 # Download and extract containerd runtime binary
-curl -LO https://github.com/containerd/containerd/releases/download/v2.3.6/containerd-2.3.6-linux-amd64.tar.gz
+curl -LO https://github.com/containerd/containerd/releases/download/v2.3.6/containerd-2.4.2-linux-amd64.tar.gz
 sudo tar Cxzvf /usr/local containerd-2.3.6-linux-amd64.tar.gz #system admin installed binaries goes to /usr/local/bin
 
 # Download conatinerd.service and move to systemd location
@@ -286,7 +286,7 @@ runc is the low-level container runtime responsible for actually creating and st
 
 ``` bash
 #system binaries are placed in /sbin this is called by containerd
-curl -LO https://github.com/opencontainers/runc/releases/download/v1.5.2/runc.amd64
+curl -LO https://github.com/opencontainers/runc/releases/download/v1.6.0/runc.amd64
 sudo install -m 755 runc.amd64 /usr/local/sbin/runc
 ```
 
@@ -341,9 +341,9 @@ CNI plugins help configure this networking.
 
 ``` bash
 #optional plugins are installed in /opt
-curl -LO https://github.com/containernetworking/plugins/releases/download/v1.9.1/cni-plugins-linux-amd64-v1.9.1.tgz
+curl -LO https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz
 sudo mkdir -p /opt/cni/bin
-sudo tar Cxzvf /opt/cni/bin cni-plugins-linux-amd64-v1.9.1.tgz
+sudo tar Cxzvf /opt/cni/bin cni-plugins-linux-amd64-v1.10.0.tgz
 ```
 
 ### Install Calico
@@ -406,6 +406,13 @@ Linux File system hierarchy
 | `/opt`      | Optional or third-party application software      | Google Chrome, third-party applications                |
 | `/var`      | Variable and persistent application data          | Logs, `/var/lib/containerd`                            |
 | `/run`      | Temporary runtime information (cleared on reboot) | Unix sockets, PID files                                |
+In Worker node do everything execpt calico installation and kubeadm init. Instead generate the join command in Control plane and run in Worker node.
+``` bash
+kubeadm token create --print-join-command
 
 kubeadm join 172.31.10.69:6443 --token 4smyu5.ev2t2oyt4nniauy3 \
         --discovery-token-ca-cert-hash sha256:c1ab05330675107e3470c178c161dafeedadfd9fc25d5fcdca991be1403e2577 
+
+```
+
+Once worker node is joined. We can copy the admin.conf using scp to worker node and configure kube/config
