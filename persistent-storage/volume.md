@@ -1,5 +1,5 @@
 emptydir volume
-static and dynamic provisioning of volume
+static and dynamic provisioning of volume 
 kill container process kill 9 pid, pod restart policy will create the container-> the data will stay if pod itself get restarted data will be gone.
 
 Storage Admin -> PV rwmode

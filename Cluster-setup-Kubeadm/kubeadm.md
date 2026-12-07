@@ -378,12 +378,12 @@ sudo mkdir -p -m 755 /etc/apt/keyrings
 #Download the Kubernetes signing key
 #curl downloads the Kubernetes repository's public signing key.
 #gpg --dearmor converts the ASCII-armored key into binary OpenPGP format.
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 #Register the Kubernetes repository
 #deb	Indicates a Debian binary package repository.
 #signed-by	Specifies which GPG key APT should use to verify repository signatures.
 #https://pkgs.k8s.io/...	Kubernetes package repository URL.
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
 # Now install the packages
 sudo apt-get update
