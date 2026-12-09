@@ -55,7 +55,7 @@ kubectl config set-cluster my-cluster \
 
 kubectl config set-credentials developer \
   --client-certificate=developer.crt \
-  --client-key=developer.key \
+  --client-key=developer-user.key \
   --embed-certs=true \
   --kubeconfig=developer-kubeconfig
 

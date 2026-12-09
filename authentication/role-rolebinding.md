@@ -1,5 +1,6 @@
 After creating the private key and raising csr for the user and got cert and setted kubeconfig context
 
+
 **Create Role:** with proper verbs for the resources that u want the user to access
 
 ``` bash
